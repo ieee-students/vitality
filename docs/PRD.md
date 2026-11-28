@@ -27,7 +27,7 @@ Returning visitors with a file already stored in the browser skip to analytics. 
 - GitHub Pages hosts the application only. It does not receive the CSV.
 - Fonts are bundled with the site.
 - Officer emails stay in the browser. Region and section views show the related region or section officer contact emails on the right of the page header, with a clipboard icon to copy those emails comma-separated. Student-branch officer and counselor emails are kept in the local model and are not rendered.
-- Real exports stay off the public repository. See the root `.gitignore`. The committed fixture is `samples/sample-sb-vitality-report.csv`, also copied to `public/` so the site can load it.
+- Real exports stay off the public repository in local `exports/` (gitignored). The committed vitality fixture is `samples/sample-sb-vitality-report.csv`, also copied to `public/` so the site can load it.
 
 If the browser refuses storage, the file remains available for the current visit and the page says so.
 
@@ -106,6 +106,12 @@ Local development uses the same base path: `http://localhost:5173/sb-vitality/`.
 - Reload keeps the file. A deep link reloads on that page. Remove local data returns to the three steps. A failed replacement keeps the previous file.
 - The committed tree has no real officer emails.
 
+## Chapter analytics
+
+Section chapters and student branch chapters are a separate area at `/sbc` (`/sb-vitality/sbc` on the published site). An officer downloads one society's Member Count by Chapter by Grade crosstab and, optionally, pastes that society's vTools activity table. Either file can be missing. The files stay in this browser, in different storage keys from the vitality CSV. Removing one does not remove the other.
+
+The society name and code come from the uploaded file. Formulas, the $200 section-chapter allowance, and the two meeting minimums are specified in [chapters.md](chapters.md).
+
 ## Roadmap
 
 Do not build these until they are requested. Record them here so later work stays consistent.
@@ -120,5 +126,6 @@ Do not build these until they are requested. Record them here so later work stay
 ## References
 
 - [calculations.md](calculations.md)
+- [chapters.md](chapters.md)
 - [DESIGN.md](../DESIGN.md)
 - [MGA Operations Manual](https://mga.ieee.org/board-committees/operations-manual), geographic unit rebate allowances and student branch requirements

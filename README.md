@@ -8,7 +8,7 @@ The published site is [https://ieee-students.github.io/sb-vitality/](https://iee
 
 The file is read on your device and stored in this browser. It is not uploaded. GitHub Pages serves the application only.
 
-Officer exports contain personal email addresses. Do not commit them. Files matching `*Vitality Report*.csv` are gitignored. The sample in this repository is fictional.
+Officer and society exports contain personal data. Do not commit them. Keep local downloads in `exports/` (gitignored). The samples in this repository are fictional.
 
 ## Use the site
 
@@ -23,6 +23,12 @@ An MGA file can open any region and then a section. A region file can open its o
 The annual-plan checkbox judges the open cycle on members and reported events while the plan is still not due. Completed years still require their plan. Dissolution risk never uses the plan.
 
 Calculations and the rebate allowances are documented in [docs/calculations.md](docs/calculations.md). The product requirements are in [docs/PRD.md](docs/PRD.md).
+
+## Chapters
+
+A separate area at [`/sbc`](https://ieee-students.github.io/sb-vitality/sbc) reviews one society's section chapters and student branch chapters. Load the OU Analytics membership crosstab and, optionally, paste that society's vTools activity table. Those files stay in this browser under different storage keys from the vitality CSV.
+
+Chapter rules and the $200 section-chapter allowance are in [docs/chapters.md](docs/chapters.md). The fictional fixtures are `samples/sample-chapters-membership.csv` and `samples/sample-chapters-activity.txt` (mirrored under `public/`).
 
 ## Develop
 

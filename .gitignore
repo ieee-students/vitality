@@ -5,8 +5,8 @@ dist/
 .env
 .env.*
 
-# Officer exports contain personal email addresses. Keep them on this machine.
-*Vitality Report*.csv
+# Local officer and society downloads. Never commit this folder.
+exports/
 
 # Local editor and chat state
 .cursor/

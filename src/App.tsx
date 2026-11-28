@@ -6,6 +6,10 @@ import { ScopeBar } from "./components/ScopeBar";
 import { DashboardPage } from "./pages/DashboardPage";
 import { HelpPage } from "./pages/HelpPage";
 import { OnboardingPage } from "./pages/OnboardingPage";
+import { ChapterApp, RequireChapterData } from "./pages/chapters/ChapterApp";
+import { ChapterDashboardPage } from "./pages/chapters/ChapterDashboardPage";
+import { ChapterHelpPage } from "./pages/chapters/ChapterHelpPage";
+import { ChapterOnboardingPage } from "./pages/chapters/ChapterOnboardingPage";
 import { useAppState } from "./state/AppState";
 
 function RequireData() {
@@ -45,6 +49,15 @@ function Frame() {
 export function App() {
   return (
     <Routes>
+      <Route path="sbc" element={<ChapterApp />}>
+        <Route path="how-to-export" element={<ChapterHelpPage />} />
+        <Route path="update" element={<ChapterOnboardingPage />} />
+        <Route element={<RequireChapterData />}>
+          <Route index element={<ChapterDashboardPage />} />
+          <Route path=":regionCode" element={<ChapterDashboardPage />} />
+          <Route path=":regionCode/:sectionSlug" element={<ChapterDashboardPage />} />
+        </Route>
+      </Route>
       <Route element={<Frame />}>
         <Route path="how-to-export" element={<HelpPage />} />
         <Route element={<RequireData />}>

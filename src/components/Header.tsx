@@ -68,6 +68,9 @@ export function Header() {
               >
                 How to export
               </Link>
+              <Link className="nav-link" to="/sbc">
+                Chapters
+              </Link>
             </nav>
             {model ? (
               <div className="header-actions">

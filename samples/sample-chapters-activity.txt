@@ -1,0 +1,113 @@
+Name	Prof	Tech	Non-Tech	Admin	Hum	Pre-U	Total
+Harbor Section Chapter, EX07	
+1
+2
+0
+0
+0
+0
+3
+Harbor Section Jt. Chapter, EX07/PC26	
+0
+3
+1
+0
+0
+0
+4
+Northwind Section Chapter, EX07	
+0
+1
+0
+0
+0
+0
+1
+Cedar Section Chapter, EX07	
+2
+4
+0
+0
+0
+0
+6
+Bay Jt. Section Chapter, EX07	
+0
+2
+0
+0
+0
+0
+2
+Example Institute of Technology, EX07	
+0
+2
+0
+0
+0
+0
+2
+Example College of Science, EX07	
+0
+0
+1
+0
+0
+0
+1
+River Polytechnic, EX07/BIO46	
+0
+2
+0
+0
+0
+0
+2
+Plateau Engineering School, EX07	
+0
+3
+0
+0
+0
+0
+3
+Summit Section Chapter, EX07	
+0
+5
+0
+0
+0
+0
+5
+Coral Section Chapter, SYS45	
+0
+2
+0
+0
+0
+0
+2
+Harbor Section Chapter, SYS45	
+1
+0
+0
+0
+0
+0
+1
+IEEE Example Robotics Society	
+1
+4
+0
+0
+0
+0
+5
+EX-Editors	
+0
+0
+0
+1
+0
+0
+1

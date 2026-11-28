@@ -70,13 +70,9 @@ describe("parseVitalityCsv", () => {
     expect(published).toBe(fixture);
   });
 
-  it("does not commit the real export filename", () => {
+  it("ignores the local exports folder", () => {
     const ignore = readFileSync(resolve(process.cwd(), ".gitignore"), "utf8");
-    expect(ignore).toMatch(/^\*Vitality Report\*\.csv$/m);
+    expect(ignore).toMatch(/^exports\/$/m);
     expect(ignore).toMatch(/^\.cursor\/$/m);
-    const exportPattern = /^.*Vitality Report.*\.csv$/;
-    expect(exportPattern.test("MGA SAC SB Vitality Report.csv")).toBe(true);
-    expect(exportPattern.test("MGA SAC SB Vitality Report (1).csv")).toBe(true);
-    expect(exportPattern.test("Vitality Report - R10.csv")).toBe(true);
   });
 });
