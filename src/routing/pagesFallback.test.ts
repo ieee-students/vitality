@@ -4,8 +4,13 @@ import { describe, expect, it } from "vitest";
 import { appBasename } from "./useVitalityRoute";
 
 describe("app basename", () => {
-  it("keeps the trailing slash so the home link matches the Vite base", () => {
-    expect(appBasename()).toBe("/sb-vitality/");
+  it("keeps a trailing slash on the Vite base", () => {
+    expect(appBasename().endsWith("/")).toBe(true);
+  });
+
+  it("sets /sb-vitality/ as the project base for GitHub Pages", () => {
+    const config = readFileSync(resolve(process.cwd(), "vite.config.ts"), "utf8");
+    expect(config).toContain('const base = "/sb-vitality/"');
   });
 });
 
