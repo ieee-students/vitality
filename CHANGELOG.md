@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.5.0](https://github.com/ieee-students/vitality/compare/v1.4.0...v1.5.0) (2026-12-07)
+
+
+### Features
+
+* add Student Branch detail page, 4-level scope routing, Smartsheet status mapping, and table sort indicators ([1586796](https://github.com/ieee-students/vitality/commit/1586796bca054071d5530c1ac5f48b491ff90b1e))
+* add unified tool switcher header and unpin dashboard option checkboxes ([6d35c0a](https://github.com/ieee-students/vitality/commit/6d35c0a49114273b8287a9987161db4b0e698dcb))
+* streamline mobile navigation menu, scope bar back button, and scroll reset ([dfd4519](https://github.com/ieee-students/vitality/commit/dfd4519178b2aa2fca1ee56b09cf4cb10004555e))
+
 ## [1.4.0](https://github.com/ieee-students/vitality/compare/v1.3.0...v1.4.0) (2026-11-29)
 
 
