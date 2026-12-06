@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
@@ -47,26 +48,38 @@ function Frame() {
   );
 }
 
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) return;
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+}
+
 export function App() {
   return (
-    <Routes>
-      <Route path="sbc" element={<ChapterApp />}>
-        <Route path="how-to-export" element={<ChapterHelpPage />} />
-        <Route path="update" element={<ChapterOnboardingPage />} />
-        <Route element={<RequireChapterData />}>
-          <Route index element={<ChapterDashboardPage />} />
-          <Route path=":regionCode" element={<ChapterDashboardPage />} />
-          <Route path=":regionCode/:sectionSlug" element={<ChapterDashboardPage />} />
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route path="sbc" element={<ChapterApp />}>
+          <Route path="how-to-export" element={<ChapterHelpPage />} />
+          <Route path="update" element={<ChapterOnboardingPage />} />
+          <Route element={<RequireChapterData />}>
+            <Route index element={<ChapterDashboardPage />} />
+            <Route path=":regionCode" element={<ChapterDashboardPage />} />
+            <Route path=":regionCode/:sectionSlug" element={<ChapterDashboardPage />} />
+          </Route>
         </Route>
-      </Route>
-      <Route element={<Frame />}>
-        <Route path="how-to-export" element={<HelpPage />} />
-        <Route element={<RequireData />}>
-          <Route index element={<DashboardPage />} />
-          <Route path=":regionCode" element={<DashboardPage />} />
-          <Route path=":regionCode/:sectionSlug" element={<DashboardPage />} />
+        <Route element={<Frame />}>
+          <Route path="how-to-export" element={<HelpPage />} />
+          <Route element={<RequireData />}>
+            <Route index element={<DashboardPage />} />
+            <Route path=":regionCode" element={<DashboardPage />} />
+            <Route path=":regionCode/:sectionSlug" element={<DashboardPage />} />
+          </Route>
         </Route>
-      </Route>
-    </Routes>
+      </Routes>
+    </>
   );
 }

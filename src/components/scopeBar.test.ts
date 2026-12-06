@@ -15,6 +15,9 @@ describe("ScopeBar mobile styles and compact toggles", () => {
     // Mobile media query styles
     expect(css).toMatch(/@media\s*\(max-width:\s*720px\)/);
     expect(css).toContain(".plan-toggle.help-open .toggle-help-text");
+    expect(css).toContain(".scope-back-btn");
+    expect(css).toContain(".mobile-menu-toggle");
+    expect(css).toContain(".mobile-file-summary");
   });
 });
 

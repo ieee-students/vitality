@@ -19,10 +19,30 @@ export function ChapterScopeBar() {
         ]
       : view.crumbs;
 
+  const parentCrumb = [...crumbs].reverse().find((crumb) => Boolean(crumb.to));
+
   return (
     <div className="scope-bar">
       <div className="scope-inner">
-        <nav aria-label="Scope">
+        <nav className="scope-nav" aria-label="Scope">
+          {parentCrumb?.to ? (
+            <Link
+              to={parentCrumb.to}
+              className="scope-back-btn"
+              aria-label={`Back to ${parentCrumb.label}`}
+              title={`Back to ${parentCrumb.label}`}
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M10 3.5L5.5 8L10 12.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Link>
+          ) : null}
           <ol className="crumbs">
             {crumbs.map((crumb, index) => (
               <li key={`${crumb.label}-${index}`}>

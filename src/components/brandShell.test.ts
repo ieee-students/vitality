@@ -38,6 +38,7 @@ describe("IEEE global brand shell", () => {
     expect(toolIdx).toBeGreaterThan(logoIdx);
     expect(html).toContain('alt="IEEE Students"');
     expect(html).toContain('aria-haspopup="menu"');
+    expect(html).toContain('class="mobile-menu-toggle"');
     expect(html).toContain(">Overview<");
     expect(html).toContain(">How to export<");
     expect(html).not.toContain(">Home<");
@@ -57,6 +58,7 @@ describe("IEEE global brand shell", () => {
     expect(toolIdx).toBeGreaterThan(logoIdx);
     expect(html).toContain('href="/sbc"');
     expect(html).toContain('aria-haspopup="menu"');
+    expect(html).toContain('class="mobile-menu-toggle"');
     expect(html).toContain(">Overview<");
     expect(html).toContain(">How to export<");
   });
