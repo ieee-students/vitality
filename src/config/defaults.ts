@@ -62,6 +62,14 @@ export interface ContactRoleSpec {
   optional?: boolean;
 }
 
+export const BRANCH_CONTACT_ROLES: readonly ContactRoleSpec[] = [
+  { key: "chair", label: "Chair" },
+  { key: "viceChair", label: "Vice Chair" },
+  { key: "treasurer", label: "Treasurer" },
+  { key: "secretary", label: "Secretary" },
+  { key: "counselor", label: "Counselor" },
+];
+
 export const SECTION_CONTACT_ROLES: readonly ContactRoleSpec[] = [
   { key: "sectionChair", label: "Section Chair" },
   { key: "sectionSac", label: "Section SAC" },

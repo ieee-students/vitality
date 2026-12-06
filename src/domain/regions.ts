@@ -46,3 +46,17 @@ export function regionToParam(code: string): string {
 export function sectionPath(regionCode: string, sectionSlug: string): string {
   return `/${regionToParam(regionCode)}/${sectionSlug}`;
 }
+
+export function branchSlugFor(branch: { spoid: string; schoolName: string }): string {
+  const raw = branch.spoid.trim();
+  return raw ? slugify(raw) : slugify(branch.schoolName);
+}
+
+export function branchPath(
+  regionCode: string,
+  sectionSlug: string,
+  branch: { spoid: string; schoolName: string } | string,
+): string {
+  const slug = typeof branch === "string" ? slugify(branch) : branchSlugFor(branch);
+  return `${sectionPath(regionCode, sectionSlug)}/${slug}`;
+}

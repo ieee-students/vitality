@@ -114,14 +114,18 @@ describe("10-row scrollable tables with headers and totals", () => {
     expect(allBranchRows).toHaveLength(11);
 
     const elevenHtml = renderToStaticMarkup(
-      createElement(BranchTable, {
-        rows: allBranchRows,
-        caption: "Sample student branches",
-        sort: DEFAULT_BRANCH_SORT,
-        onSort: () => {},
-        emptyMessage: "No schools",
-        showRebate: true,
-      }),
+      createElement(
+        MemoryRouter,
+        null,
+        createElement(BranchTable, {
+          rows: allBranchRows,
+          caption: "Sample student branches",
+          sort: DEFAULT_BRANCH_SORT,
+          onSort: () => {},
+          emptyMessage: "No schools",
+          showRebate: true,
+        }),
+      ),
     );
     expect(elevenHtml).toContain('role="region"');
     expect(elevenHtml).toContain("table-scroll-capped");
@@ -131,14 +135,18 @@ describe("10-row scrollable tables with headers and totals", () => {
     expect(elevenHtml).toContain("At risk $362");
 
     const tenHtml = renderToStaticMarkup(
-      createElement(BranchTable, {
-        rows: allBranchRows.slice(0, 10),
-        caption: "Sample student branches",
-        sort: DEFAULT_BRANCH_SORT,
-        onSort: () => {},
-        emptyMessage: "No schools",
-        showRebate: false,
-      }),
+      createElement(
+        MemoryRouter,
+        null,
+        createElement(BranchTable, {
+          rows: allBranchRows.slice(0, 10),
+          caption: "Sample student branches",
+          sort: DEFAULT_BRANCH_SORT,
+          onSort: () => {},
+          emptyMessage: "No schools",
+          showRebate: false,
+        }),
+      ),
     );
     expect(tenHtml).not.toContain("table-scroll-capped");
     expect(tenHtml).toContain("<tfoot>");
@@ -222,19 +230,23 @@ describe("10-row scrollable tables with headers and totals", () => {
     ]);
 
     const branchHtml = renderToStaticMarkup(
-      createElement(BranchTable, {
-        rows: branchRows(evaluations, workbook.cycles, false),
-        caption: "Sample student branches",
-        sort: DEFAULT_BRANCH_SORT,
-        onSort: () => {},
-        emptyMessage: "No schools",
-        showRebate: true,
-      }),
+      createElement(
+        MemoryRouter,
+        null,
+        createElement(BranchTable, {
+          rows: branchRows(evaluations, workbook.cycles, false),
+          caption: "Sample student branches",
+          sort: DEFAULT_BRANCH_SORT,
+          onSort: () => {},
+          emptyMessage: "No schools",
+          showRebate: true,
+        }),
+      ),
     );
     expect(firstRowHeaders(branchHtml)).toEqual([
       "School",
       "SPOID",
-      "Sheet status",
+      "Smartsheet status",
       "Dissolution risk",
       "Members now",
       "2026 events",
@@ -310,14 +322,18 @@ describe("10-row scrollable tables with headers and totals", () => {
     }));
 
     const html = renderToStaticMarkup(
-      createElement(BranchTable, {
-        rows: largeRows,
-        caption: "Large branch roster",
-        sort: DEFAULT_BRANCH_SORT,
-        onSort: () => {},
-        emptyMessage: "No schools",
-        showRebate: true,
-      }),
+      createElement(
+        MemoryRouter,
+        null,
+        createElement(BranchTable, {
+          rows: largeRows,
+          caption: "Large branch roster",
+          sort: DEFAULT_BRANCH_SORT,
+          onSort: () => {},
+          emptyMessage: "No schools",
+          showRebate: true,
+        }),
+      ),
     );
 
     expect(html).toContain("table-scroll-capped");

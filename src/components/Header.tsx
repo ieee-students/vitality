@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { formatWhen } from "../domain/format";
-import { scopePhrase } from "../domain/scope";
+import { scopeHomePath, scopePhrase } from "../domain/scope";
 import { useAppState } from "../state/AppState";
 import { BrandToolSwitcher } from "./BrandToolSwitcher";
 
@@ -21,6 +21,7 @@ export function Header() {
   const menuId = useId();
 
   const isExportPage = pathname === "/how-to-export";
+  const homeTo = model ? scopeHomePath(model.scope) : "/";
 
   useEffect(() => {
     setMenuOpen(false);
@@ -51,8 +52,9 @@ export function Header() {
     clearError();
     try {
       const csv = await file.text();
-      await replaceCsv(csv, file.name);
+      const parsed = await replaceCsv(csv, file.name);
       setMenuOpen(false);
+      if (parsed) navigate(scopeHomePath(parsed.scope));
     } finally {
       setBusy(false);
     }
@@ -69,7 +71,7 @@ export function Header() {
     <>
       <header className="app-header" ref={headerRef}>
         <div className="header-inner">
-          <BrandToolSwitcher activeTool="sb" />
+          <BrandToolSwitcher activeTool="sb" homeTo={homeTo} />
           <button
             type="button"
             className="mobile-menu-toggle"
@@ -92,7 +94,7 @@ export function Header() {
             <nav className="header-nav" aria-label="Primary">
               <Link
                 className={isExportPage ? "nav-link" : "nav-link active"}
-                to="/"
+                to={homeTo}
                 aria-current={isExportPage ? undefined : "page"}
                 onClick={() => setMenuOpen(false)}
               >

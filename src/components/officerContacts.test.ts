@@ -90,7 +90,7 @@ describe("OfficerContacts header card", () => {
     expect(htmlWithAdditionals).toContain("mailto:additional.rep.r10@example.com");
   });
 
-  it("renders section officer emails, missing placeholders, and clipboard copy button on section view", () => {
+  it("renders section and regional officer emails, missing placeholders, and clipboard copy buttons on section view", () => {
     const html = renderView("r10", "harbor-section");
     expect(html).toContain("Section officers");
     expect(html).toContain("Section Chair");
@@ -99,9 +99,12 @@ describe("OfficerContacts header card", () => {
     expect(html).toContain("mailto:section.chair.harbor@example.com");
     expect(html).toContain("mailto:section.sac.harbor@example.com");
     expect(html).toContain("mailto:section.rep.harbor@example.com");
-    expect(html).not.toContain("rsac.r10@example.com");
+    expect(html).toContain("Region officers");
+    expect(html).toContain("mailto:rsac.r10@example.com");
+    expect(html).toContain("mailto:region.rep.r10@example.com");
     expect(html).not.toContain("chair.stb90001@example.com");
     expect(html).toContain('aria-label="Copy all section officers emails for Harbor Section"');
+    expect(html).toContain('aria-label="Copy all region officers emails for Region 10"');
 
     const missingSac = {
       ...workbook,

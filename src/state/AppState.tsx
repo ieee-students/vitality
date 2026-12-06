@@ -30,7 +30,7 @@ interface AppStateValue {
   setIgnoreAnnualPlan: (value: boolean) => void;
   showRebate: boolean;
   setShowRebate: (value: boolean) => void;
-  replaceCsv: (csv: string, fileName: string) => Promise<boolean>;
+  replaceCsv: (csv: string, fileName: string) => Promise<Workbook | null>;
   remove: () => Promise<void>;
   clearError: () => void;
 }
@@ -89,13 +89,13 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     writeShowRebate(value);
   }, []);
 
-  const replaceCsv = useCallback(async (csv: string, fileName: string) => {
+  const replaceCsv = useCallback(async (csv: string, fileName: string): Promise<Workbook | null> => {
     let parsed: Workbook;
     try {
       parsed = parseVitalityCsv(csv);
     } catch (parseError) {
       setError(errorMessage(parseError));
-      return false;
+      return null;
     }
 
     const next: StoredFile = {
@@ -113,7 +113,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setModel(parsed);
     setError(null);
     setStatus("ready");
-    return true;
+    return parsed;
   }, []);
 
   const remove = useCallback(async () => {

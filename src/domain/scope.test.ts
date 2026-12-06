@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parseVitalityCsv } from "./parseCsv";
-import { canonicalRegionParam, resolveView } from "./scope";
+import { canonicalRegionParam, resolveBranchView, resolveView, scopeHomePath } from "./scope";
 import type { Branch, OfficerEmails } from "./types";
 
 function emails(): OfficerEmails {
@@ -98,6 +98,42 @@ describe("scope", () => {
     if (child.status === "ready") {
       expect(child.crumbs.map((crumb) => crumb.label)).toEqual(["Region 8", "St. Mary's Section"]);
     }
+  });
+
+  it("treats a single-row export as a student branch file with its own canonical URL", () => {
+    const csv = [header, row("R0", "Sri Lanka Section", "University of Peradeniya")].join("\n");
+    const sbFile = parseVitalityCsv(csv);
+    expect(sbFile.scope).toMatchObject({
+      level: "branch",
+      regionCode: "R10",
+      sectionSlug: "sri-lanka-section",
+      branchSlug: "stb1",
+      schoolName: "University of Peradeniya",
+    });
+    expect(scopeHomePath(sbFile.scope)).toBe("/r10/sri-lanka-section/stb1");
+    expect(resolveView(sbFile.branches, sbFile.scope).status).toBe("outside-file");
+    expect(resolveView(sbFile.branches, sbFile.scope, "r10", "sri-lanka-section").status).toBe("outside-file");
+
+    const own = resolveBranchView(sbFile.branches, sbFile.scope, "r10", "sri-lanka-section", "stb1");
+    expect(own.status).toBe("ready");
+    if (own.status === "ready") {
+      expect(own.sectionHref).toBeNull();
+      expect(own.crumbs).toEqual([{ label: "University of Peradeniya", to: null }]);
+    }
+
+    const other = resolveBranchView(sbFile.branches, sbFile.scope, "r10", "sri-lanka-section", "stb999");
+    expect(other.status).toBe("outside-file");
+    if (other.status === "outside-file") {
+      expect(other.backTo).toBe("/r10/sri-lanka-section/stb1");
+    }
+  });
+
+  it("computes canonical home paths for MGA, region, section, and branch files", () => {
+    expect(scopeHomePath(workbook.scope)).toBe("/");
+    const regionFile = parseVitalityCsv([header, row("R8", "Oasis Section", "One"), row("R8", "North Section", "Two")].join("\n"));
+    expect(scopeHomePath(regionFile.scope)).toBe("/r8");
+    const sectionFile = parseVitalityCsv([header, row("R0", "Harbor Section", "One"), row("R0", "Harbor Section", "Two")].join("\n"));
+    expect(scopeHomePath(sectionFile.scope)).toBe("/r10/harbor-section");
   });
 
   it("can build a branch without a csv", () => {

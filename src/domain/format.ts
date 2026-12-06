@@ -119,6 +119,34 @@ export function planLabel(plan: PlanValue): string {
   }
 }
 
+export interface SmartsheetStatusInfo {
+  label: string;
+  symbol: string | null;
+  tone: "good" | "needs-support" | "inactive" | "unknown";
+  raw: string;
+}
+
+export const SMARTSHEET_STATUS_HINT =
+  "Exported from the Smartsheet Vitality Status symbol column (Yes = Good standing, Hold = Needs support, No = Inactive / Dormant). Not used in calculations.";
+
+export function smartsheetStatusInfo(raw: string): SmartsheetStatusInfo {
+  const trimmed = raw.trim();
+  const normalized = trimmed.toLowerCase();
+  if (normalized === "yes") {
+    return { label: "Good standing", symbol: "✓", tone: "good", raw: trimmed };
+  }
+  if (normalized === "hold") {
+    return { label: "Needs support", symbol: "!", tone: "needs-support", raw: trimmed };
+  }
+  if (normalized === "no") {
+    return { label: "Inactive / Dormant", symbol: "✕", tone: "inactive", raw: trimmed };
+  }
+  if (!trimmed || trimmed === "—") {
+    return { label: "—", symbol: null, tone: "unknown", raw: trimmed };
+  }
+  return { label: trimmed, symbol: null, tone: "unknown", raw: trimmed };
+}
+
 export function goodStandingHint(
   label: string,
   planRequired: boolean,

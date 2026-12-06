@@ -9,6 +9,7 @@ import {
   headingLines,
   historicalOfficersHint,
   officersHint,
+  smartsheetStatusInfo,
   standingLabel,
 } from "./format";
 
@@ -128,5 +129,13 @@ describe("good standing hint", () => {
         historyText: "",
       }),
     ).toBe("No change vs 31 Dec 2025");
+  });
+
+  it("maps Smartsheet Decision Symbol values to readable status labels", () => {
+    expect(smartsheetStatusInfo("Yes")).toMatchObject({ label: "Good standing", symbol: "✓", tone: "good" });
+    expect(smartsheetStatusInfo("Hold")).toMatchObject({ label: "Needs support", symbol: "!", tone: "needs-support" });
+    expect(smartsheetStatusInfo("No")).toMatchObject({ label: "Inactive / Dormant", symbol: "✕", tone: "inactive" });
+    expect(smartsheetStatusInfo("")).toMatchObject({ label: "—", symbol: null, tone: "unknown" });
+    expect(smartsheetStatusInfo("Custom")).toMatchObject({ label: "Custom", symbol: null, tone: "unknown" });
   });
 });

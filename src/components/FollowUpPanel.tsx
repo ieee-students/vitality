@@ -9,8 +9,7 @@ import {
 } from "react";
 import { Link } from "react-router-dom";
 import { formatNumber, formatUsd } from "../domain/format";
-import { anchorFor } from "../domain/metrics";
-import { sectionPath } from "../domain/regions";
+import { branchPath, regionToParam, sectionPath } from "../domain/regions";
 import type { ActItem, BranchEvaluation, DissolutionTier, ScopeLevel } from "../domain/types";
 import { RiskPill } from "./StatusPill";
 import { VISIBLE_TABLE_ROWS } from "./TableScroll";
@@ -202,32 +201,35 @@ export function FollowUpPanel({
             {/* Safari strips list semantics when list-style: none or grid is applied without role="list" */}
             <ul className="urgent-list" role="list">
               {urgent.map((item) => {
-                const anchor = anchorFor(item.branch);
-                const sectionHref = `${sectionPath(item.branch.regionCode, item.branch.sectionSlug)}#${anchor}`;
+                const branchHref = branchPath(item.branch.regionCode, item.branch.sectionSlug, item.branch);
+                const sectionHref = sectionPath(item.branch.regionCode, item.branch.sectionSlug);
+                const regionHref = `/${regionToParam(item.branch.regionCode)}`;
                 return (
                   <li key={`${item.branch.spoid}-${item.branch.schoolName}`}>
                     <div className="urgent-head">
                       <div className="urgent-title-group">
-                        <a
-                          href={`#${anchor}`}
-                          className="urgent-link"
-                          onClick={() => onSelectAnchor?.(anchor)}
-                        >
+                        <Link to={branchHref} className="urgent-link">
                           {item.branch.schoolName}
-                        </a>
+                        </Link>
                         <span>
                           {level === "section" ? (
                             item.branch.sectionName
                           ) : (
                             <Link to={sectionHref}>{item.branch.sectionName}</Link>
-                          )} · {item.branch.regionLabel}
+                          )}{" "}
+                          ·{" "}
+                          {level === "mga" ? (
+                            <Link to={regionHref}>{item.branch.regionLabel}</Link>
+                          ) : (
+                            item.branch.regionLabel
+                          )}
                         </span>
                       </div>
                       <RiskPill tier={item.dissolution.tier} />
                     </div>
                     <p className="urgent-detail">{item.dissolution.detail}</p>
                   </li>
-            );
+                );
               })}
           </ul>
         </FollowUpListScroll>
@@ -266,7 +268,9 @@ const actBody = (
                 ) : (
                   <Link to={item.href}>{item.title}</Link>
                 )}
-                <span>{item.subtitle}</span>
+                <span>
+                  {item.subtitleHref ? <Link to={item.subtitleHref}>{item.subtitle}</Link> : item.subtitle}
+                </span>
                 <strong>{formatUsd(item.foregone)}</strong>
                 <em>
                   {formatNumber(item.attention)}{" "}

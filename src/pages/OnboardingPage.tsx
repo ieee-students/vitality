@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ExportSteps } from "../components/ExportSteps";
 import { FileDrop } from "../components/FileDrop";
+import { scopeHomePath } from "../domain/scope";
 import { useAppState } from "../state/AppState";
 
 export function OnboardingPage() {
@@ -15,8 +16,8 @@ export function OnboardingPage() {
     clearError();
     setLocalError(null);
     try {
-      const ok = await replaceCsv(csv, fileName);
-      if (ok) navigate("/");
+      const parsed = await replaceCsv(csv, fileName);
+      if (parsed) navigate(scopeHomePath(parsed.scope));
     } finally {
       setBusy(false);
     }
@@ -35,8 +36,8 @@ export function OnboardingPage() {
       const response = await fetch(`${import.meta.env.BASE_URL}sample-sb-vitality-report.csv`);
       if (!response.ok) throw new Error("The sample file could not be loaded.");
       const csv = await response.text();
-      const ok = await replaceCsv(csv, "sample-sb-vitality-report.csv");
-      if (ok) navigate("/");
+      const parsed = await replaceCsv(csv, "sample-sb-vitality-report.csv");
+      if (parsed) navigate(scopeHomePath(parsed.scope));
     } catch (loadError) {
       setLocalError(loadError instanceof Error ? loadError.message : "The sample file could not be loaded.");
     } finally {

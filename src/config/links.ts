@@ -12,4 +12,13 @@ export const CHAPTER_SUMMARY_URL =
 
 export const VTOOLS_ACTIVITY_URL = "https://events.vtools.ieee.org/tego_/events/activity";
 
+export const VTOOLS_SBR_URL = "https://sbr.vtools.ieee.org/";
+export const VTOOLS_SBR_KB_URL = "https://kb.ieee.org/vtools/blog/kbtopic/student-branch-reporting/";
+
+export const VTOOLS_EVENTS_URL = "https://events.vtools.ieee.org/";
+export const VTOOLS_EVENTS_KB_URL = "https://kb.ieee.org/vtools/blog/kbtopic/events/";
+
+export const VTOOLS_OFFICERS_URL = "https://officers.vtools.ieee.org/";
+export const VTOOLS_OFFICERS_KB_URL = "https://kb.ieee.org/vtools/blog/kbtopic/officer-reporting/";
+
 export const SITE_URL = "https://ieee-students.github.io/vitality/";

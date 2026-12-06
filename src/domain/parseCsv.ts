@@ -14,21 +14,36 @@ function yearOf(header: string, pattern: RegExp): number | null {
   return year;
 }
 
+const FORMULA_ERROR_PATTERN =
+  /^#(?:NO MATCH|INVALID\b.*|UNPARSEABLE|BLOCKED|CIRCULAR REFERENCE|DIVIDE BY ZERO|OVERFLOW|BOOLEAN EXPECTED|DATE EXPECTED|INCORRECT ARGUMENT SET|NESTED CRITERIA|CONTACT EXPECTED|PERMISSION ERROR|REF!|N\/A|VALUE!|NAME\?|DIV\/0!|NUM!|NULL!|ERROR!)$/i;
+
+export function isFormulaError(raw: string | undefined): boolean {
+  if (raw == null) return false;
+  return FORMULA_ERROR_PATTERN.test(raw.trim());
+}
+
+function cleanCell(raw: string | undefined): string {
+  if (raw == null) return "";
+  const trimmed = raw.trim();
+  return isFormulaError(trimmed) ? "" : trimmed;
+}
+
 export function parseNumeric(raw: string | undefined): number | null {
-  if (raw == null) return null;
-  const trimmed = raw.trim().replace(/,/g, "");
-  if (!trimmed) return null;
+  const cleaned = cleanCell(raw);
+  if (!cleaned) return null;
+  const trimmed = cleaned.replace(/,/g, "");
   if (!/^-?\d+(\.\d+)?$/.test(trimmed)) return null;
   const value = Number(trimmed);
   return Number.isFinite(value) ? value : null;
 }
 
 export function parsePlan(raw: string | undefined): { value: PlanValue; unrecognized?: string } {
-  if (raw == null || raw.trim() === "") return { value: "blank" };
-  const text = raw.trim().toLowerCase();
+  const cleaned = cleanCell(raw);
+  if (!cleaned) return { value: "blank" };
+  const text = cleaned.toLowerCase();
   if (text === "yes" || text === "y" || text === "submitted") return { value: "yes" };
   if (text === "no" || text === "n" || text === "not submitted") return { value: "no" };
-  return { value: "unrecognized", unrecognized: raw.trim() };
+  return { value: "unrecognized", unrecognized: cleaned };
 }
 
 function emptyEmails(): OfficerEmails {
@@ -95,6 +110,8 @@ export function parseVitalityCsv(csv: string): Workbook {
     blankEventCells: 0,
     blankPlanCells: 0,
     unrecognizedPlanValues: [],
+    skippedErrorRows: 0,
+    skippedErrorSpoids: [],
   };
   const unrecognized = new Set<string>();
   const slugBySection = new Map<string, string>();
@@ -102,11 +119,24 @@ export function parseVitalityCsv(csv: string): Workbook {
   const branches: Branch[] = [];
 
   for (const row of parsed.data) {
-    const regionRaw = row[HEADER.region]?.trim() ?? "";
-    const sectionRaw = row[HEADER.section]?.trim() ?? "";
-    const schoolRaw = row[HEADER.school]?.trim() ?? "";
-    const membersRaw = row[HEADER.totalMembers]?.trim() ?? "";
-    if (!regionRaw && !sectionRaw && !schoolRaw && !membersRaw) continue;
+    const regionRaw = cleanCell(row[HEADER.region]);
+    const sectionRaw = cleanCell(row[HEADER.section]);
+    const schoolRaw = cleanCell(row[HEADER.school]);
+    const spoidRaw = cleanCell(row[HEADER.spoid]);
+    const membersRaw = cleanCell(row[HEADER.totalMembers]);
+
+    if (!regionRaw && !sectionRaw && !schoolRaw) {
+      const hadFormulaError =
+        isFormulaError(row[HEADER.region]) ||
+        isFormulaError(row[HEADER.section]) ||
+        isFormulaError(row[HEADER.school]);
+      if (hadFormulaError) {
+        quality.skippedErrorRows += 1;
+        if (spoidRaw) quality.skippedErrorSpoids.push(spoidRaw);
+        continue;
+      }
+      if (!membersRaw) continue;
+    }
 
     const region = normalizeRegion(regionRaw);
     const sectionName = sectionRaw || "Unknown section";
@@ -168,17 +198,17 @@ export function parseVitalityCsv(csv: string): Workbook {
 
     const emails = emptyEmails();
     for (const key of Object.keys(EMAIL_HEADERS) as EmailKey[]) {
-      emails[key] = row[EMAIL_HEADERS[key]]?.trim() ?? "";
+      emails[key] = cleanCell(row[EMAIL_HEADERS[key]]);
     }
 
     branches.push({
-      sourceStatus: row[HEADER.status]?.trim() ?? "",
+      sourceStatus: cleanCell(row[HEADER.status]),
       regionCode: region.code,
       regionLabel: region.label,
       sectionName,
       sectionSlug,
       schoolName: schoolRaw || "Unknown school",
-      spoid: row[HEADER.spoid]?.trim() ?? "",
+      spoid: spoidRaw,
       currentMembers,
       membersByYear,
       eventsByYear,

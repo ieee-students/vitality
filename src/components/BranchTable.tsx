@@ -10,10 +10,11 @@ import {
   historicalOfficersHint,
   officersHint,
   planLabel,
+  SMARTSHEET_STATUS_HINT,
 } from "../domain/format";
 import { branchTotals } from "../domain/metrics";
 import type { BranchRow, SortState } from "../domain/types";
-import { RiskPill, StatusPill } from "./StatusPill";
+import { RiskPill, SmartsheetStatusBadge, StatusPill } from "./StatusPill";
 import { TableScroll, VISIBLE_TABLE_ROWS } from "./TableScroll";
 import { useVirtualRows } from "./useVirtualRows";
 
@@ -94,7 +95,7 @@ export function BranchTable({
               {showRegion ? header("region", "Region") : null}
               {showSection ? header("section", "Section") : null}
               {header("spoid", "SPOID")}
-              {header("status", "Sheet status")}
+              {header("status", "Smartsheet status", undefined, undefined, SMARTSHEET_STATUS_HINT)}
               {header("risk", "Dissolution risk")}
               {sample?.cycles.map((cycleCol, cycleIndex) => {
                 const isOpen = cycleCol.kind === "open";
@@ -197,7 +198,9 @@ export function BranchTable({
                       id={row.anchor}
                       ref={startIndex === 0 && index === 0 ? firstRowRef : undefined}
                     >
-                      <th scope="row" className="sticky-col">{row.schoolName}</th>
+                      <th scope="row" className="sticky-col">
+                        <Link to={row.href}>{row.schoolName}</Link>
+                      </th>
                       {showRegion ? (
                         <td>
                           <Link to={`/${row.regionCode.toLowerCase()}`}>{row.regionLabel}</Link>
@@ -209,7 +212,9 @@ export function BranchTable({
                         </td>
                       ) : null}
                       <td>{row.spoid || "—"}</td>
-                      <td>{row.sourceStatus}</td>
+                      <td>
+                        <SmartsheetStatusBadge raw={row.sourceStatus} />
+                      </td>
                       <td>
                         <RiskPill tier={row.dissolution} />
                         <span className="sr-only">. {row.dissolutionDetail}</span>

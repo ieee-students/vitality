@@ -26,7 +26,7 @@ export type DissolutionTier =
   | "on-track"
   | "unknown";
 
-export type ScopeLevel = "mga" | "region" | "section";
+export type ScopeLevel = "mga" | "region" | "section" | "branch";
 
 export interface OfficerEmails {
   chair: string;
@@ -109,6 +109,8 @@ export interface Scope {
   regionLabel: string | null;
   sectionName: string | null;
   sectionSlug: string | null;
+  branchSlug: string | null;
+  schoolName: string | null;
 }
 
 export interface DataQuality {
@@ -116,6 +118,8 @@ export interface DataQuality {
   blankEventCells: number;
   blankPlanCells: number;
   unrecognizedPlanValues: string[];
+  skippedErrorRows: number;
+  skippedErrorSpoids: string[];
 }
 
 export interface Workbook {
@@ -336,6 +340,7 @@ export interface BranchCycleColumns {
 export interface BranchRow {
   id: string;
   anchor: string;
+  href: string;
   schoolName: string;
   regionCode: string;
   regionLabel: string;
@@ -378,6 +383,7 @@ export interface ActItem {
   id: string;
   title: string;
   subtitle: string;
+  subtitleHref?: string;
   href: string;
   foregone: number;
   attention: number;

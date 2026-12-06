@@ -25,7 +25,13 @@ export const VITALITY_TOOLS: readonly VitalityTool[] = [
   },
 ];
 
-export function BrandToolSwitcher({ activeTool }: { activeTool: VitalityToolId }) {
+export function BrandToolSwitcher({
+  activeTool,
+  homeTo,
+}: {
+  activeTool: VitalityToolId;
+  homeTo?: string;
+}) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -78,7 +84,7 @@ export function BrandToolSwitcher({ activeTool }: { activeTool: VitalityToolId }
 
   return (
     <div className="brand-group" ref={containerRef}>
-      <Link to={current.to} className="brand-logo-link" aria-label={`IEEE Students — ${current.label} overview`}>
+      <Link to={homeTo ?? current.to} className="brand-logo-link" aria-label={`IEEE Students — ${current.label} overview`}>
         <img
           src={`${import.meta.env.BASE_URL}ieee-students.png`}
           alt="IEEE Students"

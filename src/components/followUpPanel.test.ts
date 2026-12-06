@@ -142,7 +142,8 @@ describe("Dashboard page structure and combined FollowUpPanel", () => {
     expect(mgaHtml).toContain('role="tablist"');
     expect(mgaHtml).toContain("Dissolution risk");
     expect(mgaHtml).toContain("Where to act");
-    expect(mgaHtml).toContain('href="/r10/summit-section#branch-stb90004"');
+    expect(mgaHtml).toContain('href="/r10/summit-section/stb90004"');
+    expect(mgaHtml).toContain('href="/r10"');
     expect(mgaHtml).not.toContain("followup-scroll-capped");
 
     const sectionHtml = renderToStaticMarkup(
@@ -158,7 +159,7 @@ describe("Dashboard page structure and combined FollowUpPanel", () => {
         }),
       ),
     );
-    expect(sectionHtml).toContain('href="#branch-stb90004"');
+    expect(sectionHtml).toContain('href="/r10/summit-section/stb90004"');
 
     const regionHtml = renderToStaticMarkup(
       createElement(
@@ -173,7 +174,7 @@ describe("Dashboard page structure and combined FollowUpPanel", () => {
         }),
       ),
     );
-    expect(regionHtml).toContain('href="#branch-stb90004"');
+    expect(regionHtml).toContain('href="/r10/summit-section/stb90004"');
   });
 
   it("renders all items and caps vertical height at 10 with scrolling when more than 10 items exist", () => {

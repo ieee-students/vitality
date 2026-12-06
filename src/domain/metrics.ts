@@ -1,4 +1,5 @@
 import {
+  BRANCH_CONTACT_ROLES,
   REGION_CONTACT_ROLES,
   REQUIRED_OFFICERS,
   SECTION_CONTACT_ROLES,
@@ -13,7 +14,7 @@ import {
   formatUsd,
   standingLabel,
 } from "./format";
-import { sectionPath, slugify } from "./regions";
+import { branchPath, regionToParam, sectionPath, slugify } from "./regions";
 import { sbAllowance, sectionStudentPortion, splitRebate } from "./rebate";
 import { assessOfficers, evaluateStanding, requirementGap } from "./standing";
 import type {
@@ -618,6 +619,7 @@ export function branchRows(
     return {
       id: `${branch.regionCode}/${branch.sectionSlug}/${branch.spoid}/${branch.schoolName}`,
       anchor: anchorFor(branch),
+      href: branchPath(branch.regionCode, branch.sectionSlug, branch),
       schoolName: branch.schoolName,
       regionCode: branch.regionCode,
       regionLabel: branch.regionLabel,
@@ -699,7 +701,7 @@ export function whereToAct(evaluations: BranchEvaluation[], level: ScopeLevel): 
           item.dissolution.tier === "on-track" || item.dissolution.tier === "unknown"
             ? standingLabel(item.open.standing)
             : dissolutionLabel(item.dissolution.tier),
-        href: `#${anchorFor(item.branch)}`,
+        href: branchPath(item.branch.regionCode, item.branch.sectionSlug, item.branch),
         foregone: item.open.foregoneRebate ?? 0,
         attention: needsAttention(item.open.standing) ? 1 : 0,
       }))
@@ -714,6 +716,7 @@ export function whereToAct(evaluations: BranchEvaluation[], level: ScopeLevel): 
       id: key,
       title: branch.sectionName,
       subtitle: branch.regionLabel,
+      subtitleHref: level === "mga" ? `/${regionToParam(branch.regionCode)}` : undefined,
       href: sectionPath(branch.regionCode, branch.sectionSlug),
       foregone: 0,
       attention: 0,
@@ -1291,8 +1294,18 @@ export function collectOfficerContacts(
   level: ScopeLevel,
 ): OfficerContactSummary | null {
   if (level === "mga") return null;
-  const specs = level === "section" ? SECTION_CONTACT_ROLES : REGION_CONTACT_ROLES;
-  const heading = level === "section" ? "Section officers" : "Region officers";
+  const specs =
+    level === "branch"
+      ? BRANCH_CONTACT_ROLES
+      : level === "section"
+        ? SECTION_CONTACT_ROLES
+        : REGION_CONTACT_ROLES;
+  const heading =
+    level === "branch"
+      ? "Student Branch officers"
+      : level === "section"
+        ? "Section officers"
+        : "Region officers";
   const roles: OfficerContactRole[] = [];
   for (const spec of specs) {
     const emails = uniqueEmails(branches.map((branch) => branch.emails[spec.key]));

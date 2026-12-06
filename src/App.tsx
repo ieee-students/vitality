@@ -1,9 +1,11 @@
 import { useEffect } from "react";
-import { Outlet, Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { MetaNav } from "./components/MetaNav";
 import { DashboardOptionsBar, ScopeBar } from "./components/ScopeBar";
+import { scopeHomePath } from "./domain/scope";
+import { BranchPage } from "./pages/BranchPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { HelpPage } from "./pages/HelpPage";
 import { OnboardingPage } from "./pages/OnboardingPage";
@@ -48,6 +50,14 @@ function Frame() {
   );
 }
 
+function HomeRoute() {
+  const { model } = useAppState();
+  if (model && model.scope.level !== "mga") {
+    return <Navigate to={scopeHomePath(model.scope)} replace />;
+  }
+  return <DashboardPage />;
+}
+
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
@@ -74,9 +84,10 @@ export function App() {
         <Route element={<Frame />}>
           <Route path="how-to-export" element={<HelpPage />} />
           <Route element={<RequireData />}>
-            <Route index element={<DashboardPage />} />
+            <Route index element={<HomeRoute />} />
             <Route path=":regionCode" element={<DashboardPage />} />
             <Route path=":regionCode/:sectionSlug" element={<DashboardPage />} />
+            <Route path=":regionCode/:sectionSlug/:branchSlug" element={<BranchPage />} />
           </Route>
         </Route>
       </Routes>

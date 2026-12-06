@@ -18,7 +18,7 @@ Headers are matched exactly after trimming.
 | `YYYY Unreported Events` | Events created but not reported. Shown, never counted |
 | `YYYY Annual Plan` | Annual plan for YYYY |
 | `Region`, `Section Name`, `School Name`, `SPOID` | Identity |
-| `Vitality Status` | The sheet's own label. Stored and shown as sheet status. Not used in any calculation |
+| `Vitality Status` | The sheet's own Smartsheet symbol label (`Yes` = Good standing, `Hold` = Needs support, `No` = Inactive / Dormant). Shown as Smartsheet status. Not used in any calculation |
 | `Chair Email`, `Vice Chair Email`, `Treasurer Email`, `Secretary Email` | Student branch Executive Committee (ExCom) officers (up to 4). Non-empty cells count toward reported officers. MGA requires at least one officer or counselor reported for rebate compliance. Email addresses themselves are not rendered |
 | `Counselor Email` | Student branch counselor. Counts as a reported officer for rebate compliance. Student branches are strongly recommended to maintain both a Chair and a Counselor at all times. Also tracked as a Yes/No presence indicator and in summary counts of branches without a counselor |
 | `Section Chair Email`, `Section SAC Email`, `Section Student Rep Email` | Section Chair, Section SAC Chair, and Section Student Representative (SSR). A section is counted as having a SAC Chair or SSR when any branch row in that section has a non-empty email for that role (shown as section counts in the region table and `Yes` / `No` in the section table). On a section view, non-empty contact emails for these three roles are displayed in the page header with a comma-separated clipboard copy action |
@@ -60,6 +60,8 @@ Official 2024 vitality is not calculated. That cycle needs Dec 2023 members, 202
 Active student branches for prior snapshots are derived from units having recorded December membership for that year (units chartered or reactivated later have blank snapshot cells). Branch change compares the current roster count with the latest prior December snapshot across the branches in view. Member and event trends use the branches in the current file.
 
 Member change compares the summed open-cycle membership with the summed latest earlier December snapshot across the branches in view.
+
+**Smartsheet formula errors (`#NO MATCH`, `#INVALID REF`, `#UNPARSEABLE`, `#BLOCKED`, `#N/A`, etc.):** Treated as blank cells during parsing so formula errors are never counted as officer/counselor emails, plans, or statuses. Rows whose Region, Section Name, and School Name are all blank/formula-errors (orphaned SPOID lookup rows) are excluded from analytics and reported in the data quality banner.
 
 ## Good standing
 

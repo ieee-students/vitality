@@ -217,6 +217,10 @@ export function DashboardBody({
     () => collectOfficerContacts(view.branches, view.level),
     [view.branches, view.level],
   );
+  const regionContacts = useMemo(
+    () => (view.level === "section" ? collectOfficerContacts(view.branches, "region") : null),
+    [view.branches, view.level],
+  );
   const standingColumns = useMemo(
     () =>
       evaluations[0]?.cycles.map((result) => ({
@@ -369,7 +373,14 @@ export function DashboardBody({
             {view.branches.length === 1 ? "branch" : "branches"} in this view.
           </p>
         </div>
-        {officerContacts ? <OfficerContacts contacts={officerContacts} scopeTitle={view.title} /> : null}
+        {officerContacts ? (
+          <div className={regionContacts ? "page-intro-contacts" : undefined}>
+            <OfficerContacts contacts={officerContacts} scopeTitle={view.title} />
+            {regionContacts ? (
+              <OfficerContacts contacts={regionContacts} scopeTitle={view.regionLabel ?? view.title} />
+            ) : null}
+          </div>
+        ) : null}
       </div>
       <KpiGrid kpis={kpis} showRebate={showRebate} />
       <div className="split">
@@ -555,12 +566,21 @@ function QualityBanner({
     missingBlanks.length === 0 &&
     quality.blankEventCells === 0 &&
     quality.unrecognizedPlanValues.length === 0 &&
+    quality.skippedErrorRows === 0 &&
     incomplete === 0
   ) {
     return null;
   }
   return (
     <div className="banner">
+      {quality.skippedErrorRows > 0 ? (
+        <p>
+          {quality.skippedErrorRows === 1
+            ? "1 row with Smartsheet formula errors (#NO MATCH) was excluded"
+            : `${quality.skippedErrorRows} rows with Smartsheet formula errors (#NO MATCH) were excluded`}
+          {quality.skippedErrorSpoids.length > 0 ? ` (${quality.skippedErrorSpoids.join(", ")})` : ""}.
+        </p>
+      ) : null}
       {quality.blankEventCells > 0 ? (
         <p>
           {quality.blankEventCells === 1

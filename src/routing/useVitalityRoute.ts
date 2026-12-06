@@ -1,10 +1,10 @@
 import { useLocation } from "react-router-dom";
 
-export function useVitalityRoute(): { regionCode?: string; sectionSlug?: string } {
+export function useVitalityRoute(): { regionCode?: string; sectionSlug?: string; branchSlug?: string } {
   const { pathname } = useLocation();
-  const [regionCode, sectionSlug] = pathname.split("/").filter(Boolean);
+  const [regionCode, sectionSlug, branchSlug] = pathname.split("/").filter(Boolean);
   if (!regionCode || regionCode === "how-to-export") return {};
-  return { regionCode, sectionSlug };
+  return { regionCode, sectionSlug, branchSlug };
 }
 
 export function appBasename(): string {

@@ -1,23 +1,27 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { formatWhen } from "../domain/format";
-import { resolveView, scopePhrase } from "../domain/scope";
+import { resolveBranchView, resolveView, scopeHomePath, scopePhrase } from "../domain/scope";
 import type { Crumb, Scope } from "../domain/types";
 import { useVitalityRoute } from "../routing/useVitalityRoute";
 import { useAppState } from "../state/AppState";
 
 function homeCrumbs(scope: Scope): Crumb[] {
-  if (scope.level === "mga") return [{ label: "All regions", to: "/" }];
-  if (scope.level === "region") return [{ label: scope.regionLabel ?? "Region", to: "/" }];
-  return [{ label: scope.sectionName ?? "Section", to: "/" }];
+  const home = scopeHomePath(scope);
+  if (scope.level === "mga") return [{ label: "All regions", to: home }];
+  if (scope.level === "region") return [{ label: scope.regionLabel ?? "Region", to: home }];
+  if (scope.level === "section") return [{ label: scope.sectionName ?? "Section", to: home }];
+  return [{ label: scope.schoolName ?? "Student branch", to: home }];
 }
 
 export function ScopeBar() {
   const { model, stored } = useAppState();
-  const { regionCode, sectionSlug } = useVitalityRoute();
+  const { regionCode, sectionSlug, branchSlug } = useVitalityRoute();
   if (!model || !stored) return null;
 
-  const view = resolveView(model.branches, model.scope, regionCode, sectionSlug);
+  const view = branchSlug
+    ? resolveBranchView(model.branches, model.scope, regionCode, sectionSlug, branchSlug)
+    : resolveView(model.branches, model.scope, regionCode, sectionSlug);
   const crumbs = view.status === "ready" ? view.crumbs : homeCrumbs(model.scope);
   const parentCrumb = [...crumbs].reverse().find((crumb) => Boolean(crumb.to));
 

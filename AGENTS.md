@@ -23,7 +23,7 @@ When a formula changes, update the calculations document, `src/domain/`, and the
 - Put local downloads in `exports/`. That folder is gitignored. Leave files there if present. Do not read them into sample data, docs, or screenshots.
 - The public vitality fixture is `samples/sample-sb-vitality-report.csv`. The site loads the identical file from `public/`. Keep both copies the same. Addresses in that file stay on `@example.com`.
 - The public chapter fixtures are `samples/sample-chapters-membership.csv` and `samples/sample-chapters-activity.txt`, also copied to `public/`. Keep each pair identical. Society codes, sections, and schools in those files stay fictional.
-- Region and section views display the related region or section officer emails from the local CSV (with comma-separated clipboard copy); student-branch officer and counselor emails stay in the parsed model and are not rendered.
+- Region and section views display the related region or section officer emails from the local CSV (with comma-separated clipboard copy); student-branch detail pages display that branch's officer/counselor emails alongside its section and region support contacts from the local CSV, while bulk tables never render personal emails.
 - Do not add a backend, telemetry, or a font request to a third party.
 
 ## Product rules that are easy to break
