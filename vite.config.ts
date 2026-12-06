@@ -2,10 +2,10 @@ import react from "@vitejs/plugin-react";
 import type { Connect, Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 
-const base = "/sb-vitality/";
+const base = "/vitality/";
 
 // Vite matches the base only when the slash is present, and answers
-// /sb-vitality with a 404 that names /sb-vitality/. Send that visit home.
+// /vitality with a 404 that names /vitality/. Send that visit home.
 function redirectBareBase(): Plugin {
   const bare = base.replace(/\/$/, "");
   const redirect: Connect.NextHandleFunction = (req, res, next) => {

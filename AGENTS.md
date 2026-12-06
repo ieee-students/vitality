@@ -33,7 +33,7 @@ When a formula changes, update the calculations document, `src/domain/`, and the
 - Unreported events are displayed and are not part of the 4-event minimum.
 - The annual-plan checkbox changes only the open cycle. Dissolution risk ignores the plan.
 - Branch rebate and the section's $3 student portion are different amounts. Do not add them together.
-- The Vite base is `/sb-vitality/` in dev and production. Use `import.meta.env.BASE_URL` for assets. Router paths omit that prefix.
+- The Vite base is `/vitality/` in dev and production. Use `import.meta.env.BASE_URL` for assets. Router paths omit that prefix.
 - Deep links depend on the script in `index.html` and on `public/404.html`.
 - Section search and student-branch search are independent inputs and filter only their respective tables.
 - Tables with >40 rows use row virtualization (`useVirtualRows`) for DOM performance so full MGA exports (3,900+ rows) render smoothly without main-thread freezes.
@@ -49,6 +49,6 @@ npm test
 npm run dev
 ```
 
-Local site: `http://localhost:5173/sb-vitality/`.
+Local site: `http://localhost:5173/vitality/`.
 
 `npm run build` typechecks and writes `dist/`. Pushes to `main` run `.github/workflows/pages.yml`. Publishing also requires the repo Pages source to be GitHub Actions.

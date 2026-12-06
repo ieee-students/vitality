@@ -30,7 +30,7 @@ describe("IEEE global brand shell", () => {
       ),
     );
     expect(html).toContain("SB Vitality");
-    // Vitest forces Vite base to "/" in tests; production still uses /sb-vitality/.
+    // Vitest forces Vite base to "/" in tests; production still uses /vitality/.
     expect(html).toContain(`${import.meta.env.BASE_URL}ieee-students.png`);
     expect(html).toContain('alt="IEEE Students"');
   });

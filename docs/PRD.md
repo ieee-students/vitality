@@ -8,7 +8,7 @@ Smartsheet already limits each dynamic view. An MGA export contains every region
 
 ## Product
 
-A static website at [https://ieee-students.github.io/sb-vitality/](https://ieee-students.github.io/sb-vitality/).
+A static website at [https://ieee-students.github.io/vitality/](https://ieee-students.github.io/vitality/).
 
 Officers follow three steps:
 
@@ -35,15 +35,15 @@ If the browser refuses storage, the file remains available for the current visit
 
 Router paths are `/`, `/r10`, and `/r8/saudi-arabia-section`. On the published site the Vite base prefixes them:
 
-- `https://ieee-students.github.io/sb-vitality/`
-- `https://ieee-students.github.io/sb-vitality/r10`
-- `https://ieee-students.github.io/sb-vitality/r8/saudi-arabia-section`
+- `https://ieee-students.github.io/vitality/`
+- `https://ieee-students.github.io/vitality/r10`
+- `https://ieee-students.github.io/vitality/r8/saudi-arabia-section`
 
 `R0` in the CSV is Region 10 and the path is `/r10`.
 
 A scope bar stays on screen: `All regions / Region 10 / Harbor Section`. A parent is a link only when that parent is inside the uploaded file. A section file has no link up to other sections. A region file has no link to other regions. The bar names the inferred file role and the time the file was loaded.
 
-Direct visits still work after refresh. GitHub Pages serves `404.html`, which keeps the `sb-vitality` segment and returns the remaining path to the app.
+Direct visits still work after refresh. GitHub Pages serves `404.html`, which keeps the `vitality` segment and returns the remaining path to the app.
 
 Search filters the listed rows and the total row under them. It does not change the summary cards. Search inputs on the Sections table and the Student branches table operate independently and do not filter each other. On an MGA page, the Sections search filters sections by section name or region label while leaving the region table complete, and the Student branches search filters branches by school name, SPOID, section name, or region label. On a region page, the branch search filters by school name, SPOID, or section name. On a section page, it searches school names and SPOIDs.
 
@@ -83,13 +83,13 @@ The layout is a desktop analytics page. Cards stack on a narrow viewport.
 
 ## Hosting
 
-Repository: `ieee-students/sb-vitality`.
+Repository: `ieee-students/vitality`.
 
 `.github/workflows/pages.yml` installs, tests, builds, and deploys to GitHub Pages on every push to `main`, and when the workflow is run by hand.
 
 One setting is manual: in the repository, Pages source is **GitHub Actions**. The workflow cannot turn that on by itself.
 
-Local development uses the same base path: `http://localhost:5173/sb-vitality/`.
+Local development uses the same base path: `http://localhost:5173/vitality/`.
 
 ## Sample data
 
@@ -108,7 +108,7 @@ Local development uses the same base path: `http://localhost:5173/sb-vitality/`.
 
 ## Chapter analytics
 
-Section chapters and student branch chapters are a separate area at `/sbc` (`/sb-vitality/sbc` on the published site). An officer downloads one society's Member Count by Chapter by Grade crosstab and, optionally, pastes that society's vTools activity table. Either file can be missing. The files stay in this browser, in different storage keys from the vitality CSV. Removing one does not remove the other.
+Section chapters and student branch chapters are a separate area at `/sbc` (`/vitality/sbc` on the published site). An officer downloads one society's Member Count by Chapter by Grade crosstab and, optionally, pastes that society's vTools activity table. Either file can be missing. The files stay in this browser, in different storage keys from the vitality CSV. Removing one does not remove the other.
 
 The society name and code come from the uploaded file. Formulas, the $200 section-chapter allowance, and the two meeting minimums are specified in [chapters.md](chapters.md).
 

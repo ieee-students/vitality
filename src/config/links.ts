@@ -12,4 +12,4 @@ export const CHAPTER_SUMMARY_URL =
 
 export const VTOOLS_ACTIVITY_URL = "https://events.vtools.ieee.org/tego_/events/activity";
 
-export const SITE_URL = "https://ieee-students.github.io/sb-vitality/";
+export const SITE_URL = "https://ieee-students.github.io/vitality/";

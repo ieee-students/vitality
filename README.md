@@ -2,7 +2,7 @@
 
 A browser-only view of an IEEE Student Branch vitality export. Drop in the CSV from your Smartsheet dynamic view and see membership, reported events, good standing, dissolution risk, and rebate estimates for the regions or sections in that file.
 
-The published site is [https://ieee-students.github.io/sb-vitality/](https://ieee-students.github.io/sb-vitality/).
+The published site is [https://ieee-students.github.io/vitality/](https://ieee-students.github.io/vitality/).
 
 ## Privacy
 
@@ -26,7 +26,7 @@ Calculations and the rebate allowances are documented in [docs/calculations.md](
 
 ## Chapters
 
-A separate area at [`/sbc`](https://ieee-students.github.io/sb-vitality/sbc) reviews one society's section chapters and student branch chapters. Load the OU Analytics membership crosstab and, optionally, paste that society's vTools activity table. Those files stay in this browser under different storage keys from the vitality CSV.
+A separate area at [`/sbc`](https://ieee-students.github.io/vitality/sbc) reviews one society's section chapters and student branch chapters. Load the OU Analytics membership crosstab and, optionally, paste that society's vTools activity table. Those files stay in this browser under different storage keys from the vitality CSV.
 
 Chapter rules and the $200 section-chapter allowance are in [docs/chapters.md](docs/chapters.md). The fictional fixtures are `samples/sample-chapters-membership.csv` and `samples/sample-chapters-activity.txt` (mirrored under `public/`).
 
@@ -40,7 +40,7 @@ npm test
 npm run dev
 ```
 
-Open [http://localhost:5173/sb-vitality/](http://localhost:5173/sb-vitality/). The `/sb-vitality/` prefix matches the GitHub Pages project URL.
+Open [http://localhost:5173/vitality/](http://localhost:5173/vitality/). The `/vitality/` prefix matches the GitHub Pages project URL.
 
 ```bash
 npm run build
@@ -53,4 +53,4 @@ npm run preview
 
 Workflow: `.github/workflows/pages.yml`. It runs tests, builds, and deploys on a push to `main`.
 
-In the `ieee-students/sb-vitality` repository settings, set Pages to deploy from **GitHub Actions**. The workflow does not change that setting.
+In the `ieee-students/vitality` repository settings, set Pages to deploy from **GitHub Actions**. The workflow does not change that setting.
