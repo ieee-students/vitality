@@ -5,6 +5,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { AppStateProvider } from "../state/AppState";
+import { ChapterStateProvider } from "../state/ChapterState";
+import { ChapterHeader } from "./chapters/ChapterHeader";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { MetaNav } from "./MetaNav";
@@ -21,7 +23,7 @@ describe("IEEE global brand shell", () => {
     expect(html).toContain('href="https://www.ieee.org/give"');
   });
 
-  it("renders the SB Vitality × IEEE Students brand lockup in Header", () => {
+  it("renders IEEE Students × Student Branch Vitality switcher and consistent nav in Header", () => {
     const html = renderToStaticMarkup(
       createElement(
         AppStateProvider,
@@ -29,10 +31,34 @@ describe("IEEE global brand shell", () => {
         createElement(MemoryRouter, { initialEntries: ["/"] }, createElement(Header)),
       ),
     );
-    expect(html).toContain("SB Vitality");
     // Vitest forces Vite base to "/" in tests; production still uses /vitality/.
-    expect(html).toContain(`${import.meta.env.BASE_URL}ieee-students.png`);
+    const logoIdx = html.indexOf(`${import.meta.env.BASE_URL}ieee-students.png`);
+    const toolIdx = html.indexOf("Student Branch Vitality");
+    expect(logoIdx).toBeGreaterThan(-1);
+    expect(toolIdx).toBeGreaterThan(logoIdx);
     expect(html).toContain('alt="IEEE Students"');
+    expect(html).toContain('aria-haspopup="menu"');
+    expect(html).toContain(">Overview<");
+    expect(html).toContain(">How to export<");
+    expect(html).not.toContain(">Home<");
+  });
+
+  it("renders IEEE Students × Chapter Vitality switcher and consistent nav in ChapterHeader", () => {
+    const html = renderToStaticMarkup(
+      createElement(
+        ChapterStateProvider,
+        null,
+        createElement(MemoryRouter, { initialEntries: ["/sbc"] }, createElement(ChapterHeader)),
+      ),
+    );
+    const logoIdx = html.indexOf(`${import.meta.env.BASE_URL}ieee-students.png`);
+    const toolIdx = html.indexOf("Chapter Vitality");
+    expect(logoIdx).toBeGreaterThan(-1);
+    expect(toolIdx).toBeGreaterThan(logoIdx);
+    expect(html).toContain('href="/sbc"');
+    expect(html).toContain('aria-haspopup="menu"');
+    expect(html).toContain(">Overview<");
+    expect(html).toContain(">How to export<");
   });
 
   it("renders all mandatory IEEE compliance footer links and charity statement", () => {

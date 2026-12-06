@@ -30,7 +30,7 @@ export function LoadEitherCopy() {
   return (
     <p>
       Drop the CSV, paste the activity table, or do both. The browser keeps each one until you click{" "}
-      <strong>Remove chapter data</strong>. Membership and activity can be replaced on their own.
+      <strong>Remove local data</strong>. Membership and activity can be replaced on their own.
     </p>
   );
 }
@@ -39,7 +39,7 @@ export function ChapterPrivacyCopy() {
   return (
     <p>
       There is no sign-in. The CSV and the pasted table are not uploaded. Chapter data is stored separately from student
-      branch vitality data. Use <strong>Remove chapter data</strong> when you finish, especially on a shared computer.
+      branch vitality data. Use <strong>Remove local data</strong> when you finish, especially on a shared computer.
     </p>
   );
 }

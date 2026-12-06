@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAppState } from "../state/AppState";
+import { BrandToolSwitcher } from "./BrandToolSwitcher";
 
 function isCsv(file: File): boolean {
   return file.name.toLowerCase().endsWith(".csv") || file.type.includes("csv");
@@ -39,19 +40,7 @@ export function Header() {
     <>
       <header className="app-header">
         <div className="header-inner">
-          <Link to="/" className="brand-group">
-            <span className="brand-text">SB Vitality</span>
-            <span className="brand-separator" aria-hidden="true">
-              ×
-            </span>
-            <img
-              src={`${import.meta.env.BASE_URL}ieee-students.png`}
-              alt="IEEE Students"
-              width={201}
-              height={81}
-              className="brand-logo"
-            />
-          </Link>
+          <BrandToolSwitcher activeTool="sb" />
           <div className="header-controls">
             <nav className="header-nav" aria-label="Primary">
               <Link
@@ -59,7 +48,7 @@ export function Header() {
                 to="/"
                 aria-current={isExportPage ? undefined : "page"}
               >
-                Home
+                Overview
               </Link>
               <Link
                 className={isExportPage ? "nav-link active" : "nav-link"}
@@ -67,9 +56,6 @@ export function Header() {
                 aria-current={isExportPage ? "page" : undefined}
               >
                 How to export
-              </Link>
-              <Link className="nav-link" to="/sbc">
-                Chapters
               </Link>
             </nav>
             {model ? (

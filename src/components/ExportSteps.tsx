@@ -28,7 +28,7 @@ export function ExportSteps({ isHelpPage = false }: { isHelpPage?: boolean }) {
         <p>
           {isHelpPage ? (
             <>
-              Drop the downloaded CSV on the <strong>Home</strong> page, or click{" "}
+              Drop the downloaded CSV on the <strong>Overview</strong> page, or click{" "}
               <strong>Update data</strong> in the top bar to replace an existing file.
             </>
           ) : (

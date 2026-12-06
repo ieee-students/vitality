@@ -2,7 +2,7 @@ import { Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { MetaNav } from "./components/MetaNav";
-import { ScopeBar } from "./components/ScopeBar";
+import { DashboardOptionsBar, ScopeBar } from "./components/ScopeBar";
 import { DashboardPage } from "./pages/DashboardPage";
 import { HelpPage } from "./pages/HelpPage";
 import { OnboardingPage } from "./pages/OnboardingPage";
@@ -38,6 +38,7 @@ function Frame() {
         <Header />
         {showScope ? <ScopeBar /> : null}
       </div>
+      {showScope ? <DashboardOptionsBar /> : null}
       <main id="main">
         <Outlet />
       </main>

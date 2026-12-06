@@ -13,15 +13,12 @@ function homeCrumbs(scope: Scope): Crumb[] {
 }
 
 export function ScopeBar() {
-  const { model, stored, ignoreAnnualPlan, setIgnoreAnnualPlan, showRebate, setShowRebate } = useAppState();
+  const { model, stored } = useAppState();
   const { regionCode, sectionSlug } = useVitalityRoute();
-  const [showPlanHelp, setShowPlanHelp] = useState(false);
-  const [showRebateHelp, setShowRebateHelp] = useState(false);
   if (!model || !stored) return null;
 
   const view = resolveView(model.branches, model.scope, regionCode, sectionSlug);
   const crumbs = view.status === "ready" ? view.crumbs : homeCrumbs(model.scope);
-  const openYear = model.cycles.open.rebateYear;
 
   return (
     <div className="scope-bar">
@@ -43,6 +40,22 @@ export function ScopeBar() {
           {scopePhrase(model.scope, model.branches)} · Loaded {formatWhen(stored.importedAt)} ·{" "}
           {stored.fileName}
         </p>
+      </div>
+    </div>
+  );
+}
+
+export function DashboardOptionsBar() {
+  const { model, stored, ignoreAnnualPlan, setIgnoreAnnualPlan, showRebate, setShowRebate } = useAppState();
+  const [showPlanHelp, setShowPlanHelp] = useState(false);
+  const [showRebateHelp, setShowRebateHelp] = useState(false);
+  if (!model || !stored) return null;
+
+  const openYear = model.cycles.open.rebateYear;
+
+  return (
+    <div className="options-bar">
+      <div className="options-inner">
         <div className="scope-toggles" role="group" aria-label="Dashboard options">
           <div className={`plan-toggle ${showPlanHelp ? "help-open" : ""}`}>
             <label className="plan-toggle-control">
